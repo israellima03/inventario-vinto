@@ -1,0 +1,21 @@
+services:
+    postgres:
+        image: postgres:15
+        container_name: dbInventarioVinto
+        environment:
+            POSTGRES_PASSWORD: postgresql
+            POSTGRES_USER: postgres
+            POSTGRES_DB: dbInventarioVinto
+        ports:
+            - "5437:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        networks:
+            - laravel_net_vinto
+
+volumes:
+    postgres_data:
+    pgadmin_data:
+networks:
+    laravel_net_vinto:
+        driver: bridge
