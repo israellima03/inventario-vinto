@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Lotes;
 
 use App\Enums\SituacionBien;
+use App\Filament\Campos\Campo;
 use App\Filament\Resources\Bienes\BienResource;
 use App\Filament\Resources\Lotes\Pages\ManageLotes;
 use App\Models\Lote;
@@ -10,9 +11,6 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -37,26 +35,11 @@ class LoteResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('nombre')
-                ->placeholder('Ej.: Sillas negras')
-                ->required()
-                ->maxLength(150)
+            Campo::nombreUnico(Lote::class, 'Sillas negras', 150)
                 ->columnSpanFull(),
-            Textarea::make('descripcion')
-                ->label('Descripción')
-                ->columnSpanFull(),
-            FileUpload::make('foto')
-                ->label('Foto del grupo')
-                ->image()
-                ->disk('local')
-                ->directory('lotes')
-                ->visibility('private')
-                ->maxSize(10240)
-                ->automaticallyResizeImagesMode('contain')
-                ->automaticallyResizeImagesToWidth('1200')
-                ->automaticallyResizeImagesToHeight('1200')
-                ->automaticallyUpscaleImagesWhenResizing(false)
-                ->columnSpanFull(),
+            Campo::texto('descripcion', 'Descripción'),
+            Campo::foto('lotes')
+                ->label('Foto del grupo'),
         ]);
     }
 

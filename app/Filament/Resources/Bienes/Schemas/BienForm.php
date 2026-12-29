@@ -6,12 +6,12 @@ use App\Enums\EstadoConservacion;
 use App\Enums\OrigenBien;
 use App\Enums\PropiedadBien;
 use App\Enums\TipoRegistro;
+use App\Filament\Campos\Campo;
 use App\Models\Bien;
+use App\Models\Lote;
 use Filament\Forms\Components\DatePicker;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
@@ -28,10 +28,7 @@ class BienForm
                 Section::make('Datos principales')
                     ->columns(2)
                     ->schema([
-                        TextInput::make('nombre')
-                            ->placeholder('Ej.: Silla negra')
-                            ->required()
-                            ->maxLength(150),
+                        Campo::nombre('Silla negra', 150),
                         Select::make('categoriaId')
                             ->label('Categoría')
                             ->relationship('categoria', 'nombre')
@@ -40,21 +37,9 @@ class BienForm
                             ->required()
                             ->disabledOn('edit')
                             ->helperText('Define el código. No se puede cambiar después.'),
-                        Textarea::make('descripcion')
-                            ->label('Descripción')
-                            ->placeholder('Color, tamaño, material')
-                            ->columnSpanFull(),
-                        FileUpload::make('foto')
-                            ->image()
-                            ->disk('local')
-                            ->directory('bienes')
-                            ->visibility('private')
-                            ->maxSize(10240)
-                            ->automaticallyResizeImagesMode('contain')
-                            ->automaticallyResizeImagesToWidth('1200')
-                            ->automaticallyResizeImagesToHeight('1200')
-                            ->automaticallyUpscaleImagesWhenResizing(false)
-                            ->columnSpanFull(),
+                        Campo::texto('descripcion', 'Descripción')
+                            ->placeholder('Color, tamaño, material'),
+                        Campo::foto('bienes'),
                     ]),
 
                 Section::make('Registro')
@@ -91,10 +76,7 @@ class BienForm
                             ->preload()
                             ->helperText('Para agrupar bienes iguales, como "Sillas negras".')
                             ->createOptionForm([
-                                TextInput::make('nombre')
-                                    ->placeholder('Ej.: Sillas negras')
-                                    ->required()
-                                    ->maxLength(150),
+                                Campo::nombreUnico(Lote::class, 'Sillas negras', 150),
                             ]),
                     ]),
 
@@ -128,12 +110,17 @@ class BienForm
                             ->selectablePlaceholder(false)
                             ->required(),
                         TextInput::make('marca')
-                            ->maxLength(80),
+                            ->maxLength(80)
+                            ->trim(),
                         TextInput::make('modelo')
-                            ->maxLength(80),
+                            ->maxLength(80)
+                            ->trim(),
                         TextInput::make('numeroSerie')
                             ->label('Número de serie')
                             ->maxLength(100)
+                            ->trim()
+                            ->unique(ignoreRecord: true)
+                            ->validationMessages(['unique' => 'Ya hay un bien con ese número de serie.'])
                             ->visible(fn (Get $get): bool => self::esPorUnidad($get) && (int) $get('cantidad') <= 1),
                     ]),
 
@@ -149,7 +136,9 @@ class BienForm
                             ->live(),
                         TextInput::make('propietario')
                             ->required()
+                            ->minLength(3)
                             ->maxLength(150)
+                            ->trim()
                             ->hidden(fn (Get $get): bool => self::valor($get('propiedad')) === PropiedadBien::Propio->value),
                         Select::make('origen')
                             ->options(OrigenBien::class)
@@ -158,9 +147,13 @@ class BienForm
                             ->required(),
                         DatePicker::make('fechaAdquisicion')
                             ->label('Fecha de adquisición')
-                            ->maxDate(now()),
-                        Textarea::make('observaciones')
-                            ->columnSpanFull(),
+                            ->minDate('1900-01-01')
+                            ->maxDate(today())
+                            ->validationMessages([
+                                'before_or_equal' => 'La fecha no puede ser futura.',
+                                'after_or_equal' => 'La fecha es demasiado antigua.',
+                            ]),
+                        Campo::texto('observaciones', 'Observaciones', 1000),
                     ]),
             ]);
     }

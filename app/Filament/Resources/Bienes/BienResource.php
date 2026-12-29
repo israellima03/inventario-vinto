@@ -2,8 +2,6 @@
 
 namespace App\Filament\Resources\Bienes;
 
-use App\Filament\Resources\Bienes\Pages\CreateBien;
-use App\Filament\Resources\Bienes\Pages\EditBien;
 use App\Filament\Resources\Bienes\Pages\ListBienes;
 use App\Filament\Resources\Bienes\Pages\ViewBien;
 use App\Filament\Resources\Bienes\Schemas\BienForm;
@@ -67,9 +65,7 @@ class BienResource extends Resource
     {
         return [
             'index' => ListBienes::route('/'),
-            'create' => CreateBien::route('/registrar'),
             'view' => ViewBien::route('/{record}'),
-            'edit' => EditBien::route('/{record}/editar'),
         ];
     }
 }

@@ -2,10 +2,9 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Resources\Bienes\Actions\RegistrarBienAction;
 use App\Filament\Resources\Bienes\BienResource;
-use Filament\Actions\Action;
 use Filament\Pages\Dashboard;
-use Filament\Support\Icons\Heroicon;
 
 class Inicio extends Dashboard
 {
@@ -16,10 +15,8 @@ class Inicio extends Dashboard
     protected function getHeaderActions(): array
     {
         return [
-            Action::make('registrarBien')
-                ->label('Registrar bien')
-                ->icon(Heroicon::Plus)
-                ->url(BienResource::getUrl('create')),
+            RegistrarBienAction::make()
+                ->successRedirectUrl(BienResource::getUrl('index')),
         ];
     }
 

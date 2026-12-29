@@ -2,12 +2,12 @@
 
 namespace App\Filament\Resources\Ministerios;
 
+use App\Filament\Campos\Campo;
 use App\Filament\Resources\Ministerios\Pages\ManageMinisterios;
 use App\Models\Ministerio;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
@@ -33,21 +33,22 @@ class MinisterioResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('nombre')
-                ->placeholder('Ej.: Alabanza')
-                ->required()
-                ->maxLength(100)
-                ->unique(ignoreRecord: true),
+            Campo::nombreUnico(Ministerio::class, 'Alabanza'),
             TextInput::make('encargadoNombre')
                 ->label('Nombre del encargado')
-                ->maxLength(120),
+                ->minLength(3)
+                ->maxLength(120)
+                ->regex('/^[\pL\s.\'-]+$/u')
+                ->validationMessages(['regex' => 'El nombre del encargado solo puede tener letras.'])
+                ->trim(),
             TextInput::make('encargadoTelefono')
                 ->label('Teléfono del encargado')
+                ->placeholder('Ej.: 70000000')
                 ->tel()
-                ->maxLength(30),
-            Textarea::make('descripcion')
-                ->label('Descripción')
-                ->columnSpanFull(),
+                ->telRegex('/^\+?\d(?:[\s-]?\d){6,14}$/')
+                ->validationMessages(['regex' => 'Escribe un teléfono válido, de 7 a 15 números.'])
+                ->trim(),
+            Campo::texto('descripcion', 'Descripción'),
             Toggle::make('activo')
                 ->default(true),
         ]);

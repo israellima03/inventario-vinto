@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'after_or_equal' => 'El campo :attribute debe ser una fecha desde el :date.',
+    'alpha' => 'El campo :attribute solo puede tener letras.',
+    'array' => 'El campo :attribute no es válido.',
+    'before_or_equal' => 'El campo :attribute debe ser una fecha hasta el :date.',
+    'boolean' => 'El campo :attribute debe ser sí o no.',
+    'confirmed' => 'La confirmación de :attribute no coincide.',
+    'date' => 'El campo :attribute debe ser una fecha válida.',
+    'email' => 'El campo :attribute debe ser un correo válido.',
+    'enum' => 'La opción elegida en :attribute no es válida.',
+    'exists' => 'La opción elegida en :attribute no existe.',
+    'image' => 'El campo :attribute debe ser una imagen.',
+    'in' => 'La opción elegida en :attribute no es válida.',
+    'integer' => 'El campo :attribute debe ser un número entero.',
+    'max' => [
+        'array' => 'El campo :attribute no puede tener más de :max elementos.',
+        'file' => 'El campo :attribute no puede pesar más de :max KB.',
+        'numeric' => 'El campo :attribute no puede ser mayor que :max.',
+        'string' => 'El campo :attribute no puede tener más de :max caracteres.',
+    ],
+    'mimes' => 'El campo :attribute debe ser un archivo de tipo: :values.',
+    'mimetypes' => 'El campo :attribute debe ser un archivo de tipo: :values.',
+    'min' => [
+        'array' => 'El campo :attribute debe tener al menos :min elementos.',
+        'file' => 'El campo :attribute debe pesar al menos :min KB.',
+        'numeric' => 'El campo :attribute debe ser como mínimo :min.',
+        'string' => 'El campo :attribute debe tener al menos :min caracteres.',
+    ],
+    'not_in' => 'La opción elegida en :attribute no se puede usar.',
+    'numeric' => 'El campo :attribute debe ser un número.',
+    'regex' => 'El formato de :attribute no es válido.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'string' => 'El campo :attribute debe ser un texto.',
+    'unique' => 'Ya existe un registro con ese :attribute.',
+    'uploaded' => 'No se pudo subir :attribute. Prueba con una imagen más pequeña.',
+];

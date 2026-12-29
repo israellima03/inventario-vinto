@@ -2,13 +2,12 @@
 
 namespace App\Filament\Resources\Ambientes;
 
+use App\Filament\Campos\Campo;
 use App\Filament\Resources\Ambientes\Pages\ManageAmbientes;
 use App\Models\Ambiente;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -33,14 +32,8 @@ class AmbienteResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('nombre')
-                ->placeholder('Ej.: Templo')
-                ->required()
-                ->maxLength(100)
-                ->unique(ignoreRecord: true),
-            Textarea::make('descripcion')
-                ->label('Descripción')
-                ->columnSpanFull(),
+            Campo::nombreUnico(Ambiente::class, 'Templo'),
+            Campo::texto('descripcion', 'Descripción'),
             Toggle::make('activo')
                 ->default(true),
         ]);

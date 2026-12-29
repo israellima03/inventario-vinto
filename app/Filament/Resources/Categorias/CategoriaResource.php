@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Categorias;
 
+use App\Filament\Campos\Campo;
 use App\Filament\Resources\Categorias\Pages\ManageCategorias;
 use App\Models\Categoria;
 use BackedEnum;
@@ -34,21 +35,23 @@ class CategoriaResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('nombre')
-                ->placeholder('Ej.: Sonido')
-                ->required()
-                ->maxLength(100)
-                ->unique(ignoreRecord: true),
+            Campo::nombreUnico(Categoria::class, 'Sonido'),
             TextInput::make('prefijo')
                 ->placeholder('Ej.: SON')
                 ->helperText('De 2 a 5 letras. Se usa en el código: SON-0001. No se puede cambiar después.')
                 ->required()
-                ->alpha()
                 ->minLength(2)
                 ->maxLength(5)
+                ->regex('/^[A-Z]+$/')
+                ->notIn(['LOT'])
                 ->unique(ignoreRecord: true)
-                ->mutateStateForValidationUsing(fn (?string $state): string => strtoupper($state ?? ''))
-                ->dehydrateStateUsing(fn (string $state): string => strtoupper($state))
+                ->validationMessages([
+                    'regex' => 'El prefijo solo puede tener letras, sin acentos ni ñ.',
+                    'not_in' => 'LOT ya se usa para los códigos de los lotes.',
+                    'unique' => 'Ya hay una categoría con ese prefijo.',
+                ])
+                ->mutateStateForValidationUsing(fn (?string $state): string => strtoupper(trim($state ?? '')))
+                ->dehydrateStateUsing(fn (string $state): string => strtoupper(trim($state)))
                 ->disabledOn('edit'),
         ]);
     }
