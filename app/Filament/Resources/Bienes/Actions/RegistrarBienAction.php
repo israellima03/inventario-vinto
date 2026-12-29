@@ -20,6 +20,7 @@ class RegistrarBienAction
     {
         return CreateAction::make('registrarBien')
             ->model(Bien::class)
+            ->Authorize('create', Bien::class)
             ->label('Registrar bien')
             ->icon(Heroicon::Plus)
             ->modalHeading('Registrar bien')

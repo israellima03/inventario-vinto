@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
+            ->profile(isSimple: false) 
             ->brandName('Inventario IDP Vinto')
             ->brandLogo(fn () => view('filament.logo'))
             ->brandLogoHeight('3rem')

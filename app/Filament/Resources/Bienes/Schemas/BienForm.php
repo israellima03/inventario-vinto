@@ -17,6 +17,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
+use App\Enums\Permiso;
 
 class BienForm
 {
@@ -93,7 +94,7 @@ class BienForm
                             ->helperText('Dónde está.'),
                         Select::make('ministerioId')
                             ->label('Ministerio')
-                            ->relationship('ministerio', 'nombre', fn (Builder $query, ?Bien $record) => $query
+                            ->relationship('ministerio', 'nombre', fn (Builder $query, ?Bien $record) => self::soloSusMinisterios($query)
                                 ->where(fn (Builder $q) => $q->where('activo', true)->orWhere('id', $record?->ministerioId)))
                             ->searchable()
                             ->preload()
@@ -157,6 +158,16 @@ class BienForm
                     ]),
             ]);
     }
+    // El encargado solo puede elegir los ministerios que tiene a su cargo
+    private static function soloSusMinisterios(Builder $query): Builder
+    {
+        $usuario = auth()->user();
+
+        return $usuario->can(Permiso::BienesTodos->value)
+            ? $query
+            : $query->whereKey($usuario->ministerios->modelKeys());
+    }
+
 
     private static function esPorUnidad(Get $get): bool
     {
