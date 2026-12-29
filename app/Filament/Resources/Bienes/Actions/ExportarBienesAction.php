@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Bienes\Actions;
 use App\Services\ExportarBienesService;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Contracts\HasTable;
 
@@ -21,7 +22,20 @@ class ExportarBienesAction
                 ->label('PDF para imprimir')
                 ->icon(Heroicon::OutlinedDocumentText)
                 ->action(function (HasTable $livewire, ExportarBienesService $exportador) {
-                    $pdf = $exportador->pdf($livewire->getFilteredSortedTableQuery());
+                    $bienes = $livewire->getFilteredSortedTableQuery();
+                    $maximo = config('iglesia.pdf.maximoBienes');
+
+                    if ($bienes->count() > $maximo) {
+                        Notification::make()
+                            ->warning()
+                            ->title("El PDF admite hasta {$maximo} bienes")
+                            ->body('Usa los filtros para sacar una parte, o descarga el Excel.')
+                            ->send();
+
+                        return null;
+                    }
+
+                    $pdf = $exportador->pdf($bienes);
 
                     return response()->streamDownload(fn () => print ($pdf), self::nombre('pdf'));
                 }),

@@ -18,6 +18,7 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use App\Filament\Pages\Inicio;
 use App\Http\Controllers\EtiquetaController;
+use App\Http\Controllers\FotoController;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 
@@ -74,10 +75,13 @@ class AdminPanelProvider extends PanelProvider
                 fn (): string => Blade::render("@vite('resources/js/escaner.js')"),
                 scopes: Inicio::class,
             )
-            // Página para imprimir etiquetas: pide haber iniciado sesión
+            // Etiquetas y fotos: piden haber iniciado sesión
             ->authenticatedRoutes(function (): void {
                 Route::get('/etiquetas/imprimir', [EtiquetaController::class, 'imprimir'])->name('etiquetas.imprimir');
                 Route::get('/etiquetas/pdf', [EtiquetaController::class, 'pdf'])->name('etiquetas.pdf');
+                Route::get('/fotos/{ruta}', FotoController::class)
+                    ->where('ruta', '(bienes|lotes)/[A-Za-z0-9._-]+')
+                    ->name('fotos.ver');
             })
             ->sidebarWidth('16rem')
             ->navigationGroups([

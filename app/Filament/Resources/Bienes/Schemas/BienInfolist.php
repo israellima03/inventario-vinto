@@ -17,10 +17,8 @@ class BienInfolist
                 Section::make()
                     ->columns(['default' => 1, 'md' => 3])
                     ->schema([
-                        ImageEntry::make('fotoVisible')
+                        ImageEntry::make('fotoUrl')
                             ->label('Foto')
-                            ->disk('local')
-                            ->visibility('private')
                             ->imageHeight(220)
                             ->placeholder('Sin foto')
                             ->columnSpanFull(),

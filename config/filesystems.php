@@ -38,6 +38,25 @@ return [
             'report' => false,
         ],
 
+        // Fotos del inventario. En la computadora se guardan en storage/app/private.
+        // En internet, si hay FOTOS_BUCKET, van a un almacén aparte (Backblaze B2)
+        'fotos' => env('FOTOS_BUCKET') ? [
+            'driver' => 's3',
+            'key' => env('FOTOS_KEY'),
+            'secret' => env('FOTOS_SECRET'),
+            'region' => env('FOTOS_REGION'),
+            'bucket' => env('FOTOS_BUCKET'),
+            'endpoint' => env('FOTOS_ENDPOINT'),
+            'use_path_style_endpoint' => true,
+            'request_checksum_calculation' => 'when_required',
+            'response_checksum_validation' => 'when_required',
+            'throw' => true,
+        ] : [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

@@ -23,10 +23,8 @@ class BienesTable
     {
         return $table
             ->columns([
-                ImageColumn::make('fotoVisible')
+                ImageColumn::make('fotoUrl')
                     ->label('Foto')
-                    ->disk('local')
-                    ->visibility('private')
                     ->square(),
                 TextColumn::make('codigo')
                     ->label('Código')

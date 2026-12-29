@@ -7,6 +7,7 @@ use App\Enums\OrigenBien;
 use App\Enums\PropiedadBien;
 use App\Enums\SituacionBien;
 use App\Enums\TipoRegistro;
+use App\Http\Controllers\FotoController;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Builder;
@@ -67,6 +68,12 @@ class Bien extends ModeloBase
     protected function fotoVisible(): Attribute
     {
         return Attribute::get(fn (): ?string => $this->foto ?? $this->lote?->foto);
+    }
+
+    // Dirección para mostrar la foto en pantalla
+    protected function fotoUrl(): Attribute
+    {
+        return Attribute::get(fn (): ?string => FotoController::url($this->fotoVisible));
     }
 
     public function lote(): BelongsTo

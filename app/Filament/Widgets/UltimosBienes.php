@@ -26,7 +26,7 @@ class UltimosBienes extends TableWidget
             ->emptyStateHeading('Todavía no hay bienes registrados')
             ->recordUrl(fn (Bien $record): string => BienResource::getUrl('view', ['record' => $record]))
             ->columns([
-                ImageColumn::make('fotoVisible')->label('Foto')->disk('local')->visibility('private')->square(),
+                ImageColumn::make('fotoUrl')->label('Foto')->square(),
                 TextColumn::make('codigo')->label('Código')->weight('bold'),
                 TextColumn::make('nombre'),
                 TextColumn::make('ambiente.nombre')->label('Ambiente'),

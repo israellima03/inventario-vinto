@@ -1,0 +1,67 @@
+# Configuración para Render. Los valores con "sync: false" son secretos:
+# se escriben en la página de Render, nunca aquí
+services:
+  - type: web
+    name: inventario-vinto
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Inventario IDP Vinto
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false
+      - key: APP_LOCALE
+        value: es
+      - key: APP_FALLBACK_LOCALE
+        value: es
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      # Base de datos en Neon
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      # Fotos en Backblaze B2
+      - key: FOTOS_BUCKET
+        sync: false
+      - key: FOTOS_REGION
+        sync: false
+      - key: FOTOS_ENDPOINT
+        sync: false
+      - key: FOTOS_KEY
+        sync: false
+      - key: FOTOS_SECRET
+        sync: false
+      # Primer administrador. Borra ADMIN_CLAVE después de entrar
+      - key: ADMIN_NOMBRE
+        sync: false
+      - key: ADMIN_CORREO
+        sync: false
+      - key: ADMIN_CLAVE
+        sync: false
+      # Límites de los PDF, para no llenar la memoria gratuita
+      - key: PDF_MAXIMO_BIENES
+        value: "300"
+      - key: PDF_MEMORIA
+        value: 256M
+      - key: FRANKENPHP_CONFIG
+        value: num_threads 3

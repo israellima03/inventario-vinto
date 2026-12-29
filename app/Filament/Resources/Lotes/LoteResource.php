@@ -47,9 +47,7 @@ class LoteResource extends Resource
     {
         return $table
             ->columns([
-                ImageColumn::make('foto')
-                    ->disk('local')
-                    ->visibility('private')
+                ImageColumn::make('fotoUrl')->label('Foto')
                     ->square(),
                 TextColumn::make('codigo')
                     ->label('Código')

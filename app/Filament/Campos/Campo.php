@@ -2,6 +2,7 @@
 
 namespace App\Filament\Campos;
 
+use App\Http\Controllers\FotoController;
 use App\Rules\NombreUnico;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
@@ -53,9 +54,17 @@ class Campo
             ->image()
             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
             ->validationMessages(['mimetypes' => 'La foto debe ser JPG, PNG o WEBP.'])
-            ->disk('local')
+            ->disk('fotos')
             ->directory($carpeta)
             ->visibility('private')
+            // Muestra la foto guardada al editar
+            ->fetchFileInformation(false)
+            ->getUploadedFileUsing(fn (string $file): array => [
+                'name' => basename($file),
+                'size' => 0,
+                'type' => null,
+                'url' => FotoController::url($file),
+            ])
             ->maxSize(10240)
             ->automaticallyResizeImagesMode('contain')
             ->automaticallyResizeImagesToWidth('1200')
