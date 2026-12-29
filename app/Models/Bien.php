@@ -9,6 +9,7 @@ use App\Enums\SituacionBien;
 use App\Enums\TipoRegistro;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Builder;
 
 class Bien extends ModeloBase
 {
@@ -48,6 +49,19 @@ class Bien extends ModeloBase
             }
         });
     }
+    // Bien::activos() => los que no están dados de baja
+    public function scopeActivos(Builder $query): void
+    {
+        $query->where('situacion', SituacionBien::Activo);
+    }
+
+    // Bien::sinFoto() => sin foto propia ni foto de su lote
+    public function scopeSinFoto(Builder $query): void
+    {
+        $query->whereNull('foto')
+            ->whereDoesntHave('lote', fn (Builder $lote) => $lote->whereNotNull('foto'));
+    }
+
 
     // Foto propia o, si no tiene, la del lote
     protected function fotoVisible(): Attribute

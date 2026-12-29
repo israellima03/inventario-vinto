@@ -10,6 +10,8 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Filament\Tables\Filters\Filter;
+use Illuminate\Database\Eloquent\Builder;
 
 class BienesTable
 {
@@ -51,6 +53,7 @@ class BienesTable
                 SelectFilter::make('loteId')->label('Lote')->relationship('lote', 'nombre')->searchable()->preload(),
                 SelectFilter::make('estado')->options(EstadoConservacion::class),
                 SelectFilter::make('situacion')->label('Situación')->options(SituacionBien::class)->default(SituacionBien::Activo->value),
+                Filter::make('sinFoto')->label('Sin foto')->toggle()->query(fn (Builder $query) => $query->sinFoto()),
             ])
             ->recordActions([
                 ViewAction::make(),
