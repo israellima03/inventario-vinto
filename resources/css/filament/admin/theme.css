@@ -1,0 +1,29 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+.fi-body {
+    background-color: #f7f7fa;
+}
+
+.fi-sidebar {
+    @apply border-e border-gray-200 lg:bg-white;
+}
+
+.fi-sidebar-nav {
+    @apply gap-y-5 px-4 py-5;
+}
+
+.fi-sidebar-nav-groups {
+    @apply mx-0 gap-y-4;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: #232079;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    color: white;
+}
