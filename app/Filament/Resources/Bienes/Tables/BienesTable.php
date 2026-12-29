@@ -13,6 +13,9 @@ use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Filament\Actions\BulkAction;
+use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Collection;
 
 class BienesTable
 {
@@ -56,6 +59,16 @@ class BienesTable
                 SelectFilter::make('situacion')->label('Situación')->options(SituacionBien::class)->default(SituacionBien::Activo->value),
                 Filter::make('sinFoto')->label('Sin foto')->toggle()->query(fn (Builder $query) => $query->sinFoto()),
             ])
+            ->toolbarActions([
+                BulkAction::make('imprimirEtiquetas')
+                    ->label('Imprimir etiquetas')
+                    ->icon(Heroicon::OutlinedQrCode)
+                    ->action(fn (Collection $records) => redirect()->route('filament.admin.etiquetas.imprimir', [
+                        'ids' => implode(',', $records->modelKeys()),
+                    ])),
+            ])
+            // Límite para que la dirección de la hoja no sea demasiado larga
+            ->maxSelectableRecords(500)
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make()->modalWidth(Width::FourExtraLarge),

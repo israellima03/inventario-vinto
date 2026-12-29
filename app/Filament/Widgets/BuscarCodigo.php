@@ -19,6 +19,22 @@ class BuscarCodigo extends Widget
 
     public string $codigo = '';
 
+    // Lo llama el lector de QR con el texto que leyó
+    public function escaneado(string $texto, BuscadorService $buscador): void
+    {
+        $this->resetErrorBag();
+        $codigo = $buscador->normalizar($texto);
+
+        if (! preg_match('/^[A-Z]{2,5}-\d{4,9}$/', $codigo)) {
+            $this->addError('codigo', 'Ese QR no es una etiqueta del inventario.');
+
+            return;
+        }
+
+        $this->codigo = $codigo;
+        $this->buscar($buscador);
+    }
+
     public function buscar(BuscadorService $buscador): void
     {
         $this->validate(

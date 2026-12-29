@@ -74,6 +74,11 @@ class LoteResource extends Resource
                         'filters' => ['loteId' => ['value' => $record->id]],
                     ])),
                 EditAction::make(),
+                Action::make('imprimirEtiquetas')
+                    ->label('Etiquetas')
+                    ->icon(Heroicon::OutlinedQrCode)
+                    ->visible(fn (Lote $record): bool => $record->bienes_sum_cantidad > 0)
+                    ->url(fn (Lote $record): string => route('filament.admin.etiquetas.imprimir', ['loteId' => $record->id])),
                 DeleteAction::make()
                     ->hidden(fn (Lote $record): bool => $record->bienes()->exists()),
             ]);

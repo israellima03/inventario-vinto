@@ -16,6 +16,10 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use App\Filament\Pages\Inicio;
+use App\Http\Controllers\EtiquetaController;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Route;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -54,6 +58,16 @@ class AdminPanelProvider extends PanelProvider
                 PanelsRenderHook::TOPBAR_END,
                 fn () => view('filament.usuario'),
             )
+            // El lector de QR solo se carga en el Inicio
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn (): string => Blade::render("@vite('resources/js/escaner.js')"),
+                scopes: Inicio::class,
+            )
+            // Página para imprimir etiquetas: pide haber iniciado sesión
+            ->authenticatedRoutes(function (): void {
+                Route::get('/etiquetas/imprimir', EtiquetaController::class)->name('etiquetas.imprimir');
+            })
             ->sidebarWidth('16rem')
             ->navigationGroups([
                 'Inventario',
