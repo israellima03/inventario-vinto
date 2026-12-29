@@ -59,6 +59,10 @@ class AdminPanelProvider extends PanelProvider
                 PanelsRenderHook::TOPBAR_END,
                 fn () => view('filament.usuario'),
             )
+            ->renderHook(
+                PanelsRenderHook::FOOTER,
+                fn () => view('filament.pie'),
+            )
             // La cámara para fotos se usa en varios formularios
             ->renderHook(
                 PanelsRenderHook::HEAD_END,

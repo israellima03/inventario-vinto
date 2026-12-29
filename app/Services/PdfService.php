@@ -9,7 +9,7 @@ class PdfService
     /**
      * Convierte una vista Blade en un PDF tamaño carta.
      */
-    public function crear(string $vista, array $datos): string
+    public function crear(string $vista, array $datos, bool $horizontal = false): string
     {
         // Un PDF con cientos de etiquetas necesita más tiempo y memoria
         set_time_limit(120);
@@ -17,7 +17,7 @@ class PdfService
 
         $pdf = new Dompdf(['defaultFont' => 'Helvetica']);
         $pdf->loadHtml(view($vista, $datos)->render(), 'UTF-8');
-        $pdf->setPaper('letter');
+        $pdf->setPaper('letter', $horizontal ? 'landscape' : 'portrait');
         $pdf->render();
 
         return $pdf->output();
