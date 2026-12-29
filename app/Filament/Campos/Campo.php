@@ -6,6 +6,7 @@ use App\Rules\NombreUnico;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\View;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -60,6 +61,7 @@ class Campo
             ->automaticallyResizeImagesToWidth('1200')
             ->automaticallyResizeImagesToHeight('1200')
             ->automaticallyUpscaleImagesWhenResizing(false)
+            ->belowContent(View::make('filament.campos.camara')) // Botón "Tomar foto"
             ->columnSpanFull();
     }
 }

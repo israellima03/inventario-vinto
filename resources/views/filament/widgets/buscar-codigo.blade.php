@@ -1,6 +1,6 @@
 <x-filament-widgets::widget>
     <x-filament::section>
-        <div x-data="escanerQr()">
+        <div x-data="escanerQr()" x-on:escanear-otro.window="abrir()">
             <form wire:submit="buscar">
                 <label for="codigo" class="text-base font-semibold text-gray-950">
                     Buscar por código
@@ -63,4 +63,7 @@
             </div>
         </div>
     </x-filament::section>
+
+    {{-- Aquí se dibuja el cuadro con los datos del bien --}}
+    <x-filament-actions::modals />
 </x-filament-widgets::widget>

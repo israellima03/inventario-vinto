@@ -58,6 +58,11 @@ class AdminPanelProvider extends PanelProvider
                 PanelsRenderHook::TOPBAR_END,
                 fn () => view('filament.usuario'),
             )
+            // La cámara para fotos se usa en varios formularios
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn (): string => Blade::render("@vite('resources/js/camara.js')"),
+            )
             // El lector de QR solo se carga en el Inicio
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
@@ -66,7 +71,8 @@ class AdminPanelProvider extends PanelProvider
             )
             // Página para imprimir etiquetas: pide haber iniciado sesión
             ->authenticatedRoutes(function (): void {
-                Route::get('/etiquetas/imprimir', EtiquetaController::class)->name('etiquetas.imprimir');
+                Route::get('/etiquetas/imprimir', [EtiquetaController::class, 'imprimir'])->name('etiquetas.imprimir');
+                Route::get('/etiquetas/pdf', [EtiquetaController::class, 'pdf'])->name('etiquetas.pdf');
             })
             ->sidebarWidth('16rem')
             ->navigationGroups([

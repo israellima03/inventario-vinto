@@ -24,6 +24,9 @@
                 Volver
             </a>
             @if ($total)
+                <a href="{{ $enlacePdf }}" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50">
+                    Descargar PDF
+                </a>
                 <button type="button" onclick="window.print()" class="cursor-pointer rounded-lg bg-idp-azul px-4 py-2 text-sm font-medium text-white">
                     Imprimir
                 </button>
