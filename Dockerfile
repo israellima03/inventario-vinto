@@ -16,6 +16,8 @@ RUN npm run build
 # 3. Servidor: FrankenPHP atiende la web y ejecuta PHP
 FROM dunglas/frankenphp:1-php8.3
 RUN install-php-extensions bcmath exif gd intl opcache pcntl pdo_pgsql zip
+# Render no deja ejecutar programas con permisos especiales. No hace falta: usamos un puerto alto
+RUN setcap -r /usr/local/bin/frankenphp
 COPY docker/php.ini /usr/local/etc/php/conf.d/inventario.ini
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /app
