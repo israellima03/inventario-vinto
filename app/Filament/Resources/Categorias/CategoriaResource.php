@@ -68,7 +68,8 @@ class CategoriaResource extends Resource
             ->defaultSort('nombre')
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                DeleteAction::make()
+                    ->hidden(fn (Categoria $record): bool => $record->bienes()->exists()),
             ]);
     }
 

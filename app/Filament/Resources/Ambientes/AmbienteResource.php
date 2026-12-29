@@ -63,7 +63,8 @@ class AmbienteResource extends Resource
             ->defaultSort('nombre')
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                DeleteAction::make()
+                    ->hidden(fn (Ambiente $record): bool => $record->bienes()->exists()),
             ]);
     }
 

@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Ministerio extends ModeloBase
 {
@@ -11,5 +12,9 @@ class Ministerio extends ModeloBase
     protected function casts(): array
     {
         return ['activo' => 'boolean'];
+    }
+    public function bienes(): HasMany
+    {
+        return $this->hasMany(Bien::class, 'ministerioId');
     }
 }

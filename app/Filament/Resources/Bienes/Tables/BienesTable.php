@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Filament\Resources\Bienes\Tables;
+
+use App\Enums\EstadoConservacion;
+use App\Enums\SituacionBien;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+
+class BienesTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                ImageColumn::make('fotoVisible')
+                    ->label('Foto')
+                    ->disk('local')
+                    ->visibility('private')
+                    ->square(),
+                TextColumn::make('codigo')
+                    ->label('Código')
+                    ->weight('bold')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('nombre')
+                    ->description(fn ($record): ?string => $record->lote?->nombre)
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('ambiente.nombre')
+                    ->label('Ambiente')
+                    ->sortable(),
+                TextColumn::make('ministerio.nombre')
+                    ->label('Ministerio')
+                    ->sortable(),
+                TextColumn::make('cantidad')
+                    ->alignCenter(),
+                TextColumn::make('estado')
+                    ->badge(),
+            ])
+            ->defaultSort('codigo')
+            ->searchPlaceholder('Nombre o código')
+            ->filters([
+                SelectFilter::make('categoriaId')->label('Categoría')->relationship('categoria', 'nombre')->preload(),
+                SelectFilter::make('ambienteId')->label('Ambiente')->relationship('ambiente', 'nombre')->preload(),
+                SelectFilter::make('ministerioId')->label('Ministerio')->relationship('ministerio', 'nombre')->preload(),
+                SelectFilter::make('loteId')->label('Lote')->relationship('lote', 'nombre')->searchable()->preload(),
+                SelectFilter::make('estado')->options(EstadoConservacion::class),
+                SelectFilter::make('situacion')->label('Situación')->options(SituacionBien::class)->default(SituacionBien::Activo->value),
+            ])
+            ->recordActions([
+                ViewAction::make(),
+                EditAction::make(),
+            ]);
+    }
+}

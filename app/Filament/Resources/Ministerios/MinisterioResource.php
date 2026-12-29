@@ -73,7 +73,8 @@ class MinisterioResource extends Resource
             ->defaultSort('nombre')
             ->recordActions([
                 EditAction::make(),
-                DeleteAction::make(),
+                DeleteAction::make()
+                    ->hidden(fn (Ministerio $record): bool => $record->bienes()->exists()),
             ]);
     }
 
