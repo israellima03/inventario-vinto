@@ -4,6 +4,8 @@ namespace App\Filament\Resources\Bienes\Tables;
 
 use App\Enums\EstadoConservacion;
 use App\Enums\SituacionBien;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Support\Enums\Width;
@@ -64,12 +66,21 @@ class BienesTable
                     ->action(fn (Collection $records) => redirect()->route('filament.admin.etiquetas.imprimir', [
                         'ids' => implode(',', $records->modelKeys()),
                     ])),
+                DeleteBulkAction::make()
+                    ->label('Eliminar')
+                    ->authorizeIndividualRecords('delete')
+                    ->modalHeading('Eliminar los bienes seleccionados')
+                    ->modalDescription('Úsalo solo si se registraron por error. No se pueden recuperar.'),
             ])
             // Límite para que la dirección de la hoja no sea demasiado larga
             ->maxSelectableRecords(500)
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make()->modalWidth(Width::FourExtraLarge),
+                DeleteAction::make()
+                    ->label('Eliminar')
+                    ->modalHeading(fn ($record): string => "Eliminar {$record->codigo} - {$record->nombre}")
+                    ->modalDescription('Úsalo solo si se registró por error. No se puede recuperar.'),
             ]);
     }
 }

@@ -32,9 +32,17 @@ class BienPolicy
             || ($user->can(Permiso::BienesGestionar->value) && $user->ministerios->contains('id', $bien->ministerioId));
     }
 
-    // Los bienes no se borran: se darán de baja
+    // Eliminar es solo para corregir errores al registrar.
+    // El encargado solo elimina lo que registró
     public function delete(User $user, Bien $bien): bool
     {
-        return false;
+        return $user->can(Permiso::BienesTodos->value)
+            || ($this->update($user, $bien) && $bien->registradoPor === $user->id);
+    }
+
+    // Para eliminar varios a la vez
+    public function deleteAny(User $user): bool
+    {
+        return $user->can(Permiso::BienesGestionar->value);
     }
 }

@@ -11,6 +11,7 @@ use App\Http\Controllers\FotoController;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Storage;
 
 class Bien extends ModeloBase
 {
@@ -47,6 +48,13 @@ class Bien extends ModeloBase
             // Si es de la iglesia, no lleva propietario
             if ($bien->propiedad === PropiedadBien::Propio) {
                 $bien->propietario = null;
+            }
+        });
+
+        // Al eliminar un bien se borra su foto, salvo que otro bien la use
+        static::deleted(function (Bien $bien): void {
+            if ($bien->foto && ! static::query()->where('foto', $bien->foto)->exists()) {
+                rescue(fn () => Storage::disk('fotos')->delete($bien->foto));
             }
         });
     }
