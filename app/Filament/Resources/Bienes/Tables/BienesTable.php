@@ -4,15 +4,18 @@ namespace App\Filament\Resources\Bienes\Tables;
 
 use App\Enums\EstadoConservacion;
 use App\Enums\SituacionBien;
+use App\Models\Bien;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Support\Enums\Width;
+use Filament\Tables\Columns\CheckboxColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Filament\Actions\BulkAction;
@@ -47,6 +50,11 @@ class BienesTable
                     ->alignCenter(),
                 TextColumn::make('estado')
                     ->badge(),
+                CheckboxColumn::make('etiquetaImpresa')
+                    ->label('Etiqueta impresa')
+                    ->alignCenter()
+                    // Solo la marca quien puede editar el bien
+                    ->disabled(fn (Bien $record): bool => ! auth()->user()->can('update', $record)),
             ])
             ->defaultSort('codigo')
             ->searchPlaceholder('Nombre o código')
@@ -57,6 +65,11 @@ class BienesTable
                 SelectFilter::make('loteId')->label('Lote')->relationship('lote', 'nombre')->searchable()->preload(),
                 SelectFilter::make('estado')->options(EstadoConservacion::class),
                 SelectFilter::make('situacion')->label('Situación')->options(SituacionBien::class)->default(SituacionBien::Activo->value),
+                TernaryFilter::make('etiquetaImpresa')
+                    ->label('Etiqueta')
+                    ->placeholder('Todas')
+                    ->trueLabel('Impresas')
+                    ->falseLabel('Por imprimir'),
                 Filter::make('sinFoto')->label('Sin foto')->toggle()->query(fn (Builder $query) => $query->sinFoto()),
             ])
             ->toolbarActions([
@@ -66,6 +79,20 @@ class BienesTable
                     ->action(fn (Collection $records) => redirect()->route('filament.admin.etiquetas.imprimir', [
                         'ids' => implode(',', $records->modelKeys()),
                     ])),
+                BulkAction::make('marcarImpresas')
+                    ->label('Marcar como impresas')
+                    ->icon(Heroicon::OutlinedCheckCircle)
+                    ->color('success')
+                    ->authorize('create', Bien::class)
+                    ->requiresConfirmation()
+                    ->modalDescription('Hazlo cuando las etiquetas ya salieron bien de la impresora.')
+                    ->action(function (Collection $records): void {
+                        $records
+                            ->filter(fn (Bien $bien): bool => auth()->user()->can('update', $bien))
+                            ->each(fn (Bien $bien) => $bien->forceFill(['etiquetaImpresa' => true])->save());
+                    })
+                    ->successNotificationTitle('Etiquetas marcadas como impresas')
+                    ->deselectRecordsAfterCompletion(),
                 DeleteBulkAction::make()
                     ->label('Eliminar')
                     ->authorizeIndividualRecords('delete')

@@ -29,6 +29,7 @@ class Bien extends ModeloBase
         return [
             'tipoRegistro' => TipoRegistro::class,
             'cantidad' => 'integer',
+            'etiquetaImpresa' => 'boolean',
             'estado' => EstadoConservacion::class,
             'situacion' => SituacionBien::class,
             'propiedad' => PropiedadBien::class,
